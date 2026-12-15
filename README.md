@@ -59,6 +59,10 @@ You need Node.js 22.12 or newer and a free [Supabase](https://supabase.com) proj
    -- No access from the browser. Only the server can read and write.
    alter table decks enable row level security;
    alter table cards enable row level security;
+
+   -- Let the server use the tables (needed on newer Supabase projects).
+   grant select, insert, update, delete on table public.decks to service_role;
+   grant select, insert, update, delete on table public.cards to service_role;
    ```
 
 3. Create a file named `.env.local` with your own values. Git ignores this file, so never commit it:
