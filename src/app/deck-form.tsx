@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createDeckAction } from "./actions";
+import { INPUT, PRIMARY_BUTTON } from "./styles";
 
 export function DeckForm() {
   const [state, formAction, pending] = useActionState(createDeckAction, {
@@ -24,17 +25,17 @@ export function DeckForm() {
           defaultValue={state.name}
           aria-invalid={state.error !== null}
           aria-describedby="name-error"
-          className="min-w-0 flex-1 rounded border border-gray-400 px-3 py-2"
+          className={INPUT}
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded bg-blue-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+          className={PRIMARY_BUTTON}
         >
           {pending ? "Saving…" : "Save"}
         </button>
       </div>
-      <p id="name-error" aria-live="polite" className="text-red-700">
+      <p id="name-error" aria-live="polite" className="text-danger">
         {state.error}
       </p>
     </form>

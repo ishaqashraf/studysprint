@@ -1,6 +1,28 @@
 @import "tailwindcss";
 
+/* All the app's colours. Use these names (bg-paper, text-accent…) in pages. */
+@theme {
+  --color-paper: #faf8f3;
+  --color-surface: #ffffff;
+  --color-line: #e3ddd0;
+  --color-line-strong: #8b8475;
+  --color-ink: #2b2822;
+  --color-muted: #67614f;
+  --color-accent: #1f5c43;
+  --color-accent-dark: #174733;
+  --color-danger: #a82a1c;
+}
+
+html {
+  color-scheme: light;
+}
+
 body {
-  background: #ffffff;
-  color: #171717;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }

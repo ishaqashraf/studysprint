@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { INPUT, SECONDARY_BUTTON } from "@/app/styles";
 import { createCardAction } from "./actions";
 
 export function CardForm({ deckId }: { deckId: string }) {
@@ -31,11 +32,11 @@ export function CardForm({ deckId }: { deckId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded bg-blue-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+        className={`${SECONDARY_BUTTON} self-start`}
       >
         {pending ? "Saving…" : "Add card"}
       </button>
-      <p aria-live="polite" className="text-red-700">
+      <p aria-live="polite" className="text-danger">
         {state.saveError}
       </p>
     </form>
@@ -64,9 +65,9 @@ function CardField({ name, label, value, error }: CardFieldProps) {
         defaultValue={value}
         aria-invalid={error !== null}
         aria-describedby={`${name}-error`}
-        className="rounded border border-gray-400 px-3 py-2"
+        className={INPUT}
       />
-      <p id={`${name}-error`} aria-live="polite" className="text-red-700">
+      <p id={`${name}-error`} aria-live="polite" className="text-danger">
         {error}
       </p>
     </div>
