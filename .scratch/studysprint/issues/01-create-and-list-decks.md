@@ -8,12 +8,12 @@
 
 **PRD:** `.scratch/studysprint/spec.md`
 
-- [ ] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
-- [ ] Saving a deck named "Biology" shows it at the top of the list, and it is still there after a refresh (AC1)
-- [ ] An empty name, or only spaces, shows "Deck name is required" and saves nothing (AC2)
-- [ ] An 80-character name is saved; an 81-character name shows "Deck name must be 80 characters or fewer" and saves nothing (AC3)
-- [ ] Two decks can have the same name (AC4)
-- [ ] With no decks, the home page shows "No decks yet. Create your first one." (AC5)
-- [ ] Spaces at the start and end of a deck name are removed before checking and saving (AC10)
-- [ ] Deck name validation has tests, written first
-- [ ] The Supabase secret key is used only in server code, and `.env.local` does not appear in `git status`
+- [x] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
+- [x] Saving a deck named "Biology" shows it at the top of the list, and it is still there after a refresh (AC1)
+- [x] An empty name, or only spaces, shows "Deck name is required" and saves nothing (AC2)
+- [x] An 80-character name is saved; an 81-character name shows "Deck name must be 80 characters or fewer" and saves nothing (AC3)
+- [x] Two decks can have the same name (AC4)
+- [x] With no decks, the home page shows "No decks yet. Create your first one." (AC5)
+- [x] Spaces at the start and end of a deck name are removed before checking and saving (AC10)
+- [x] Deck name validation has tests, written first
+- [x] The Supabase secret key is used only in server code, and `.env.local` does not appear in `git status`

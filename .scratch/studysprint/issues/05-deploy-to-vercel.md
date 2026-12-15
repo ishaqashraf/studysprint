@@ -8,9 +8,9 @@
 
 **PRD:** `.scratch/studysprint/spec.md`
 
-- [ ] `npm run build` passes on your computer
-- [ ] The GitHub repo is imported into Vercel on the Hobby plan, with Next.js detected
-- [ ] `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are added in Vercel's settings by the student, never in code or chat
-- [ ] The live URL opens without logging in
-- [ ] A deck created on the live site is still there after a refresh
-- [ ] A later push to `main` deploys automatically
+- [x] `npm run build` passes on your computer
+- [x] The GitHub repo is imported into Vercel on the Hobby plan, with Next.js detected
+- [x] `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are added in Vercel's settings by the student, never in code or chat
+- [x] The live URL opens without logging in
+- [x] A deck created on the live site is still there after a refresh
+- [x] A later push to `main` deploys automatically

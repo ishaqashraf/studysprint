@@ -8,9 +8,9 @@
 
 **PRD:** `.scratch/studysprint/spec.md`
 
-- [ ] The home, deck and study pages share one consistent look: warm off-white background and one accent colour
-- [ ] Study mode shows one big, readable card in the centre, which flips to show the answer
-- [ ] "Got it" and "Missed it" are easy to tell apart and easy to tap
-- [ ] All screens work at a width of 375 pixels without scrolling sideways (AC24)
-- [ ] A 200-character front or back fits on the card without being cut off
-- [ ] No features are added or changed, and all existing tests still pass
+- [x] The home, deck and study pages share one consistent look: warm off-white background and one accent colour
+- [x] Study mode shows one big, readable card in the centre, which flips to show the answer
+- [x] "Got it" and "Missed it" are easy to tell apart and easy to tap
+- [x] All screens work at a width of 375 pixels without scrolling sideways (AC24)
+- [x] A 200-character front or back fits on the card without being cut off
+- [x] No features are added or changed, and all existing tests still pass

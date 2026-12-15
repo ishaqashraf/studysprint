@@ -8,12 +8,12 @@
 
 **PRD:** `.scratch/studysprint/spec.md`
 
-- [ ] Clicking a deck on the home page opens its deck page
-- [ ] Saving a valid card shows its front, back and "Box 1" in the card list, and it is still there after a refresh (AC6)
-- [ ] An empty front, or only spaces, shows "Front is required" and saves nothing (AC7)
-- [ ] An empty back, or only spaces, shows "Back is required" and saves nothing (AC8)
-- [ ] A 200-character front or back is saved; 201 characters shows "Front must be 200 characters or fewer" or "Back must be 200 characters or fewer" and saves nothing (AC9)
-- [ ] Spaces at the start and end of the front and back are removed before checking and saving (AC10)
-- [ ] When a card is rejected, the text already typed stays in the form (AC11)
-- [ ] The card list shows the oldest card first (AC12)
-- [ ] Tests, written first, include: an empty front is rejected with "Front is required", and a 201-character back is rejected
+- [x] Clicking a deck on the home page opens its deck page
+- [x] Saving a valid card shows its front, back and "Box 1" in the card list, and it is still there after a refresh (AC6)
+- [x] An empty front, or only spaces, shows "Front is required" and saves nothing (AC7)
+- [x] An empty back, or only spaces, shows "Back is required" and saves nothing (AC8)
+- [x] A 200-character front or back is saved; 201 characters shows "Front must be 200 characters or fewer" or "Back must be 200 characters or fewer" and saves nothing (AC9)
+- [x] Spaces at the start and end of the front and back are removed before checking and saving (AC10)
+- [x] When a card is rejected, the text already typed stays in the form (AC11)
+- [x] The card list shows the oldest card first (AC12)
+- [x] Tests, written first, include: an empty front is rejected with "Front is required", and a 201-character back is rejected
