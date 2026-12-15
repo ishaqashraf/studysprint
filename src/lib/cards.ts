@@ -1,4 +1,5 @@
 import "server-only";
+import { nextBox } from "./leitner";
 import { getSupabase } from "./supabase";
 
 export type Card = { id: string; front: string; back: string; box: number };
@@ -26,4 +27,23 @@ export async function createCard(
     .insert({ deck_id: deckId, front, back });
 
   if (error) throw new Error(`Could not save card: ${error.message}`);
+}
+
+/** Moves a card to its new box. The current box comes from the database, not the browser. */
+export async function answerCard(
+  cardId: string,
+  gotIt: boolean,
+): Promise<void> {
+  const cards = getSupabase().from("cards");
+
+  const { data: card, error: loadError } = await cards
+    .select("box")
+    .eq("id", cardId)
+    .single();
+  if (loadError) throw new Error(`Could not load card: ${loadError.message}`);
+
+  const { error: saveError } = await cards
+    .update({ box: nextBox(card.box, gotIt) })
+    .eq("id", cardId);
+  if (saveError) throw new Error(`Could not save answer: ${saveError.message}`);
 }

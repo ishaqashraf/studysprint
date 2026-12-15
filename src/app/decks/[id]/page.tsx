@@ -20,6 +20,12 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         All decks
       </Link>
       <h1 className="text-2xl font-bold wrap-anywhere">{deck.name}</h1>
+      <Link
+        href={`/decks/${deck.id}/study`}
+        className="self-start rounded bg-blue-700 px-4 py-2 font-medium text-white"
+      >
+        Study
+      </Link>
       <CardForm deckId={deck.id} />
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Cards</h2>
