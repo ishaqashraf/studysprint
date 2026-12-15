@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDeckName } from "./validation";
+import { validateCard, validateDeckName } from "./validation";
 
 const REQUIRED = { ok: false, error: "Deck name is required" };
 const TOO_LONG = {
@@ -49,5 +49,74 @@ describe("validateDeckName", () => {
     const name = "🧬".repeat(80);
     expect(validateDeckName(name)).toEqual({ ok: true, name });
     expect(validateDeckName(`${name}🧬`)).toEqual(TOO_LONG);
+  });
+});
+
+describe("validateCard", () => {
+  it("accepts a front and a back", () => {
+    expect(validateCard("What is DNA?", "Genetic material")).toEqual({
+      ok: true,
+      front: "What is DNA?",
+      back: "Genetic material",
+    });
+  });
+
+  it.each(["", "   ", null])("rejects a missing front: %j", (front) => {
+    expect(validateCard(front, "Answer")).toEqual({
+      ok: false,
+      errors: { front: "Front is required", back: null },
+    });
+  });
+
+  it.each(["", "   ", null])("rejects a missing back: %j", (back) => {
+    expect(validateCard("Question", back)).toEqual({
+      ok: false,
+      errors: { front: null, back: "Back is required" },
+    });
+  });
+
+  it("accepts exactly 200 characters on both sides", () => {
+    const text = "a".repeat(200);
+    expect(validateCard(text, text)).toEqual({
+      ok: true,
+      front: text,
+      back: text,
+    });
+  });
+
+  it("rejects a 201-character front", () => {
+    expect(validateCard("a".repeat(201), "Answer")).toEqual({
+      ok: false,
+      errors: {
+        front: "Front must be 200 characters or fewer",
+        back: null,
+      },
+    });
+  });
+
+  it("rejects a 201-character back", () => {
+    expect(validateCard("Question", "a".repeat(201))).toEqual({
+      ok: false,
+      errors: { front: null, back: "Back must be 200 characters or fewer" },
+    });
+  });
+
+  it("reports both sides at once", () => {
+    expect(validateCard("", "a".repeat(201))).toEqual({
+      ok: false,
+      errors: {
+        front: "Front is required",
+        back: "Back must be 200 characters or fewer",
+      },
+    });
+  });
+
+  it("removes outer spaces before counting characters", () => {
+    const text = "a".repeat(200);
+    expect(validateCard(`  ${text}  `, "  Answer ")).toEqual({
+      ok: true,
+      front: text,
+      back: "Answer",
+    });
   });
 });

@@ -20,3 +20,19 @@ export async function createDeck(name: string): Promise<void> {
 
   if (error) throw new Error(`Could not save deck: ${error.message}`);
 }
+
+// Postgres error code for text that is not a valid uuid, such as /decks/abc.
+const INVALID_ID = "22P02";
+
+/** One deck, or null if it does not exist. */
+export async function getDeck(id: string): Promise<Deck | null> {
+  const { data, error } = await getSupabase()
+    .from("decks")
+    .select("id, name")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error?.code === INVALID_ID) return null;
+  if (error) throw new Error(`Could not load deck: ${error.message}`);
+  return data;
+}

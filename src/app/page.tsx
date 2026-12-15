@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { listDecks } from "@/lib/decks";
 import { DeckForm } from "./deck-form";
@@ -18,11 +19,13 @@ export default async function HomePage() {
         ) : (
           <ul className="flex flex-col gap-2">
             {decks.map((deck) => (
-              <li
-                key={deck.id}
-                className="rounded border border-gray-300 px-3 py-2 wrap-anywhere"
-              >
-                {deck.name}
+              <li key={deck.id}>
+                <Link
+                  href={`/decks/${deck.id}`}
+                  className="block rounded border border-gray-300 px-3 py-2 wrap-anywhere hover:bg-gray-100"
+                >
+                  {deck.name}
+                </Link>
               </li>
             ))}
           </ul>
